@@ -4,31 +4,53 @@
 #         self.val = val
 #         self.next = next
 class Solution:
-    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:
-        stack1=[]
-        stack2=[]
-        head1=l1
-        head2=l2
-        while head1 and head2:
-            stack1.append(head1.val)
-            stack2.append(head2.val)
-            head1=head1.next
-            head2=head2.next
-        while head1:
-            stack1.append(head1.val)
-            head1=head1.next
-        while head2:
-            stack2.append(head2.val)
-            head2=head2.next
-        carry=0
-        res=None
-        while stack1 or stack2 or carry:
-            num=(stack1.pop() if stack1 else 0)+(stack2.pop() if stack2 else 0)+carry
-            carry=num//10
-            add=ListNode(num%10)
-            add.next=res
-            res=add
-        return res
+    def addTwoNumbers(self, head1: Optional[ListNode], head2: Optional[ListNode]) -> Optional[ListNode]:
+        if not head1 and not head2:
+            return Node(0)
+        
+        prev = None
+        curr = head1
+        while curr:
+            after = curr.next
+            curr.next = prev
+            prev = curr
+            curr = after
+        head1 = prev
+        prev = None
+        curr = head2
+        while curr:
+            after = curr.next
+            curr.next = prev
+            prev = curr
+            curr = after
+        head2 = prev
+        
+        carry = 0
+        res = ListNode(0)
+        curr = res  
+
+        while head1 or head2 or carry:
+            summ = (head1.val if head1 else 0) + (head2.val if head2 else 0) + carry
+            if summ > 9:
+                vall = summ - 10
+                carry = 1
+            else:
+                vall = summ
+                carry = 0
+            curr.next = ListNode(vall)
+            curr = curr.next
+            head1 = head1.next if head1 else None
+            head2 = head2.next if head2 else None
+            
+        prev = None
+        curr = res.next
+        while curr:
+            after = curr.next
+            curr.next = prev
+            prev = curr
+            curr = after
+        head2 = prev
+        return prev
 
 
 
