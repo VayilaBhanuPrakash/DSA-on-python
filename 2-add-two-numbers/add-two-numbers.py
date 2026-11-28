@@ -5,18 +5,23 @@
 #         self.next = next
 class Solution:
     def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:
-        carry=0
-        res=ListNode(0)
-        curr=res
+        carry = 0
+        res = ListNode(0)
+        curr = res
+
         while l1 or l2 or carry:
-            sum=(l1.val if l1 else 0)+(l2.val if l2 else 0)+carry
-            temp=ListNode(sum%10)
-            curr.next=temp
-            carry=sum//10
-            l1=l1.next if l1 else 0
-            l2=l2.next if l2 else 0
-            curr=curr.next
+            summ = (l1.val if l1 else 0) + (l2.val if l2 else 0) + carry
+            if summ > 9:
+                vall = summ - 10
+                carry = 1
+            else:
+                vall = summ
+                carry = 0
+            curr.next = ListNode(vall)
+            curr = curr.next
+            l1 = l1.next if l1 else None
+            l2 = l2.next if l2 else None
         return res.next
 
-        
+
         
