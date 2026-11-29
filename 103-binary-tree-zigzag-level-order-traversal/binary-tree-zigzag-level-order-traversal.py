@@ -6,30 +6,29 @@
 #         self.right = right
 class Solution:
     def zigzagLevelOrder(self, root: TreeNode | None) -> list[list[int]]:
-        if not root:
-            return []
         res = []
-        queue = deque([root])
-        flag = True
-        while queue:
-            size = len(queue)
-            temp = deque()
-            for i in range(size):
-                node = queue.popleft()
-                if flag:
-                    temp.append(node.val)
-                else:
-                    temp.appendleft(node.val)
-                
-                if node.left:
-                    queue.append(node.left)
-                if node.right:
-                    queue.append(node.right)
-                
-            res.append(list(temp))
-            flag = not flag
+        level = 0
+        def dfs(root,level):
+            if not root:
+                return
+            
+            if len(res) == level:
+                res.append(deque())
+            if level % 2 == 0:
+                res[level].append(root.val)
+            else:
+                res[level].appendleft(root.val)
+            
+            dfs(root.left, level + 1)
+            dfs(root.right, level + 1)
+
+
+        dfs(root, level)
+        result = []
+        for dq in res:
+            result.append(list(dq))
         
-        return res
+        return result
 
 
         
