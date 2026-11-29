@@ -8,12 +8,20 @@ class Solution:
     def minDepth(self, root: TreeNode | None) -> int:
         if not root:
             return 0
-        if not root.left:
-            return self.minDepth(root.right) + 1
-        if not root.right:
-            return self.minDepth(root.left) + 1  
-        left = self.minDepth(root.left)
-        right = self.minDepth(root.right)
+        
+        res = 1
+        queue = deque([root])
 
-        return min(left,right) + 1
+        while queue:
+            size = len(queue)
+            for i in range(size):
+                node = queue.popleft()
+                if node.left == None and node.right == None:
+                    return res
+                if node.left:
+                    queue.append(node.left)
+                if node.right:
+                    queue.append(node.right)   
+            res += 1
+        return res
         
