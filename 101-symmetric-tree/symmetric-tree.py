@@ -6,19 +6,24 @@
 #         self.right = right
 class Solution:
     def isSymmetric(self, root: TreeNode | None) -> bool:
-        def isSame(root1, root2):
-            if not root1 and not root2:
-                return True
-            elif not root1 or not root2:
-                return False
-            elif root1.val != root2.val:
-                return False
+        def isSame(root1,root2):
+            queue = deque([root1,root2])
+            while queue:
+                n1 = queue.popleft()
+                n2 = queue.popleft()
+                if not n1 and not n2:
+                    continue
+                elif not n1 or not n2:
+                    return False
+                elif n1.val != n2.val:
+                    return False
+                
+                queue.append(n1.left)
+                queue.append(n2.right)
+                queue.append(n2.left)
+                queue.append(n1.right)
+            return True
 
-            
-            left = isSame(root1.left, root2.right)
-            right = isSame(root1.right, root2.left)
+        
 
-            return left and right
-        
-        return isSame(root,root)
-        
+        return isSame(root.left,root.right)
