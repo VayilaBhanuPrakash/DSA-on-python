@@ -8,14 +8,9 @@ class Solution:
     def maxDepth(self, root: TreeNode | None) -> int:
         if root is None :
             return 0
-        def height(root):
-            if not root:
-                return 0
             
-            left = height(root.left)
-            right = height(root.right)
+        left = self.maxDepth(root.left)
+        right = self.maxDepth(root.right)
 
-            return max(left,right) + 1
-        return height(root)
-
+        return max(left,right) + 1
         
