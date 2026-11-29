@@ -9,14 +9,20 @@ class Solution:
         if root is None :
             return 0
         res = 0
-        def dfs(root,height):
-            nonlocal res
-            if root == None:
-                return 
-            dfs(root.left,height+1)
-            dfs(root.right,height+1)
-            res = max(res,height)
-        dfs(root,1)
+        queue = deque([root])
+
+        while queue:
+            size = len(queue)
+            for i in range(size):
+                node = queue.popleft()
+
+                if node.left:
+                    queue.append(node.left)
+                if node.right:
+                    queue.append(node.right)
+                
+            res += 1
         return res
+
 
         
