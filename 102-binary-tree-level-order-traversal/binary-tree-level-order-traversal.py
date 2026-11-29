@@ -6,22 +6,22 @@
 #         self.right = right
 class Solution:
     def levelOrder(self, root: TreeNode | None) -> list[list[int]]:
-        if not root:
-            return []
         res = []
         level = 0
-        def dfs(root,level):
+        def inorder(root,level):
             if not root:
                 return
             
             if len(res) == level:
                 res.append([])
+
             res[level].append(root.val)
-            dfs(root.left,level + 1)
-            dfs(root.right,level + 1)
-        
-        dfs(root,level)
+            inorder(root.left,level + 1)
+            inorder(root.right, level + 1)
+        inorder(root,level)
         return res
             
 
+
+        
         
