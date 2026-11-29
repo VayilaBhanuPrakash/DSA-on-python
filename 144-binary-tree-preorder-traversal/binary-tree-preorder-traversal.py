@@ -5,15 +5,14 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def preorderTraversal(self, root: Optional[TreeNode]) -> List[int]:
-        l = []
+    def preorderTraversal(self, root: TreeNode | None) -> list[int]:
+        res = []
         def preorder(root):
-            nonlocal l
-            if root == None:
+            if not root:
                 return
-            l.append(root.val)
+            res.append(root.val)
             preorder(root.left)
             preorder(root.right)
         preorder(root)
-        return l
+        return res
         
