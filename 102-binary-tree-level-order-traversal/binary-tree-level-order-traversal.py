@@ -9,15 +9,15 @@ class Solution:
         if not root:
             return []
         
-        queue = [root]
+        queue = deque()
+        queue.append(root)
         res = []
         while queue:
             temp = []
             size = len(queue)
             for i in range(size):
-                node = queue[0]
+                node = queue.popleft()
                 temp.append(node.val)
-                queue.remove(node)
                 if node.left:
                     queue.append(node.left)
                 if node.right:
