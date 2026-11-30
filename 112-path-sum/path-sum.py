@@ -19,4 +19,3 @@ class Solution:
             return dfs(root.left, summ) or dfs(root.right, summ)
 
         return dfs(root,0)
-        
