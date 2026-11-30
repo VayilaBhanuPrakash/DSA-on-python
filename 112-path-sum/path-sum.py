@@ -6,9 +6,6 @@
 #         self.right = right
 class Solution:
     def hasPathSum(self, root: TreeNode | None, targetSum: int) -> bool:
-        if not root:
-            return False
-        
         def dfs(root,summ):
             if not root:
                 return False
