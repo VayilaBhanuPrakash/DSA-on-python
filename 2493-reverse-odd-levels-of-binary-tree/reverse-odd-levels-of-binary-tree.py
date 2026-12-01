@@ -6,27 +6,24 @@
 #         self.right = right
 class Solution:
     def reverseOddLevels(self, root: TreeNode | None) -> TreeNode | None:
-        level = 0
+        level = True
         queue = deque([root])
 
         while queue:
             size = len(queue)
-            temp = queue.copy()
             for _ in range(size):
                 node = queue.popleft()
                 if node.left:
                     queue.append(node.left)
                 if node.right:
                     queue.append(node.right)
-            if level % 2:
+            if level:
                 i = 0
-                j = len(temp) - 1
+                j = len(queue) - 1
                 while i < j:
-                    t = temp[i].val 
-                    temp[i].val = temp[j].val
-                    temp[j].val = t
+                    queue[i].val, queue[j].val = queue[j].val, queue[i].val
                     i += 1
                     j -= 1 
-            level += 1
+            level = not level
         return root
         
