@@ -12,8 +12,8 @@ class Solution:
             if not root:
                 return
             maxx = max(maxx, length)
-            left = dfs(root.left, 0, 1 if dir == 0 else length + 1)
-            right = dfs(root.right, 1, 1 if dir == 1 else length + 1 )
+            dfs(root.left, 0, 1 if dir == 0 else length + 1)
+            dfs(root.right, 1, 1 if dir == 1 else length + 1 )
 
         
         maxx = 0
