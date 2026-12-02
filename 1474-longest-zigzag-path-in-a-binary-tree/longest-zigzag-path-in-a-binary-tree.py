@@ -17,8 +17,8 @@ class Solution:
 
         
         maxx = 0
-        dfs(root, 0, 0)
-        dfs(root, 1, 0)
+        dfs(root.left, 0, 1)
+        dfs(root.right, 1, 1)
 
         return maxx
         
