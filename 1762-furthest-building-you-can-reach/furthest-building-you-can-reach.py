@@ -1,3 +1,4 @@
+import heapq
 class Solution:
     def furthestBuilding(self, heights: list[int], bricks: int, ladders: int) -> int:
         if len(heights) == 1:
@@ -17,4 +18,7 @@ class Solution:
                 else:
                     return i - 1
         return len(heights) - 1
+        
+        
+        
         
