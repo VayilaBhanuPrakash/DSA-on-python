@@ -3,18 +3,15 @@ class Solution:
         if len(heights) == 1:
             return 0
 
-        req = [0]
-        for i in range(1, len(heights)):
-            brick = heights[i] - heights[i - 1] if heights[i] > heights[i - 1] else 0
-            req.append(brick)
         heap = []
         curr_bricks = 0
-        for i in range(len(heights)):
-            if req[i] == 0:
+        for i in range(1, len(heights)):
+            brick = max(0, heights[i] - heights[i - 1])
+            if brick == 0:
                 continue
             else:
-                heapq.heappush(heap, -req[i])
-                curr_bricks += req[i]
+                heapq.heappush(heap, -brick)
+                curr_bricks += brick
             if curr_bricks > bricks:
                 if ladders > 0:
                     curr_bricks -= -heapq.heappop(heap)
