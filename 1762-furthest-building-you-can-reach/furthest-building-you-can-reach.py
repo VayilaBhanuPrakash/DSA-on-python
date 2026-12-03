@@ -7,9 +7,7 @@ class Solution:
         curr_bricks = 0
         for i in range(1, len(heights)):
             brick = max(0, heights[i] - heights[i - 1])
-            if brick == 0:
-                continue
-            else:
+            if brick > 0:
                 heapq.heappush(heap, -brick)
                 curr_bricks += brick
             if curr_bricks > bricks:
