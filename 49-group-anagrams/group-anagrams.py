@@ -1,15 +1,18 @@
 class Solution:
     def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
         h = {}
-        for ele in strs:
-            s = list(ele)
-            s.sort()
-            s = "".join(s)
-            if s not in h:
-                h[s] = [ele]
+        for i in range(len(strs)):
+            s = tuple(sorted(strs[i]))
+            if s in h:
+                h[s].append(i)
             else:
-                h[s].append(ele)
+                h[s] = [i]
+        #print(h)
         res = []
-        for values in h.values():
-            res.append(values)
+        for indexes in h.values():
+            temp = []
+            for index in indexes:
+                temp.append(strs[index])
+            res.append(temp)
+        
         return res        
