@@ -21,5 +21,4 @@ class Solution:
             
             ugly[i] = next_val
         return ugly[-1]
-            
         
