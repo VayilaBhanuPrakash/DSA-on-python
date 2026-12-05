@@ -1,14 +1,14 @@
 class Solution:
     def resultingString(self, s: str) -> str:
         stack = []
-        for i in range(len(s)):
+        for ch in s:
             if not stack:
-                stack.append(s[i])
+                stack.append(ch)
             else:
-                if abs(ord(stack[-1]) - ord(s[i])) in (1, 25):
+                if abs(ord(stack[-1]) - ord(ch)) in (1, 25):
                     stack.pop()
                 else:
-                    stack.append(s[i])
+                    stack.append(ch)
         
         return "".join(stack)
         
