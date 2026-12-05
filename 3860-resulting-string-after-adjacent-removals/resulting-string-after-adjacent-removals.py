@@ -5,12 +5,10 @@ class Solution:
             if not stack:
                 stack.append(s[i])
             else:
-                if abs(ord(stack[-1]) - ord(s[i])) == 1 or (stack[-1] == "a" and s[i] == "z") or (stack[-1] == "z" and s[i] == "a"):
+                if abs(ord(stack[-1]) - ord(s[i])) in (1, 25):
                     stack.pop()
                 else:
                     stack.append(s[i])
         
         return "".join(stack)
-
-
         
