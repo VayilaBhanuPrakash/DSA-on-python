@@ -5,12 +5,10 @@ class Solution:
             numAdults -= 4
             numChildren -= 8
             time += 5
-        if numAdults < 4:
-            numChildren  += numAdults
-        else:
+        if numChildren < 8:
             return time
-        while numChildren >= 12:
-            numChildren -= 12
-            time += 5
+        else:
+            numChildren  += numAdults
+        time += (numChildren // 12) * 5
         return time
         
