@@ -4,16 +4,11 @@ class Solution:
         l = s.split()
         res = []
         for message in l:
-            i = len(message) - 1
-            while message[i].isdigit():
-                i -= 1
-            num = int(message[i + 1 : ]) % 26
-            i = 0
-            while message[i].isalpha():
-                res.append(alpha[ord(message[i]) - 97 - num])
-                i += 1
+            word, num = message.split("#")
+            num = int(num) % 26
+            for letter in word:
+                res.append(alpha[ord(letter) - 97 - num])
             res.append(" ")
-        
         return "".join(res[:len(res) - 1])
         
             
