@@ -11,4 +11,5 @@ class Solution:
             numChildren  += numAdults
         time += (numChildren // 12) * 5
         return time
+
         
