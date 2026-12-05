@@ -1,6 +1,6 @@
 class Solution:
     def predictPartyVictory(self, senate: str) -> str:
-        queue = deque([])
+        queue = []
         stack = list(senate)
         d = 0
         r = 0
@@ -24,7 +24,7 @@ class Solution:
                     else:
                         r += 1
                         queue.append(ele)
-            stack = list(queue)
-            queue = deque([])
+            stack = queue
+            queue = []
         return "Radiant" if stack[0] == "R" else "Dire"
         
