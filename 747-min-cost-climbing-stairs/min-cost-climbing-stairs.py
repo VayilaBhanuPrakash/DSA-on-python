@@ -1,11 +1,12 @@
 class Solution:
-    def minCostClimbingStairs(self, cost: list[int]) -> int:
+    def minCostClimbingStairs(self, cost: List[int]) -> int:
         cost.append(0)
-        prev2 = cost[0]
-        prev1 = cost[1]
+        dp = [0] * len(cost)
+        dp[0] = cost[0]
+        dp[1] = cost[1]
         for i in range(2, len(cost)):
-            temp = cost[i] + min(prev1, prev2)
-            prev2 = prev1
-            prev1 = temp
-        return prev1
+            dp[i] = cost[i] + min(dp[i - 1],dp[i - 2])
+   
+        return dp[-1]
+        
         
