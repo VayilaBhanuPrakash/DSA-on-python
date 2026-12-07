@@ -13,8 +13,7 @@ class Solution:
             else:
                 if i - 1 >= 0 and l[i - 1] == 1:
                     continue
-                
-                if i + 1 < len(l) and l[i + 1] == ".":
+                elif i + 1 < len(l) and l[i + 1] == ".":
                     l[i + 1] = 1
                     res += 1
                 elif i - 1 >= 0 and l[i - 1] == ".":
