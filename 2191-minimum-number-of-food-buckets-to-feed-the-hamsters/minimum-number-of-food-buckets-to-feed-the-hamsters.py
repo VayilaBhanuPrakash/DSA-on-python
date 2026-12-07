@@ -8,9 +8,7 @@ class Solution:
         res = 0
         index = -1
         for i in range(len(hamsters)):
-            if hamsters[i] == "." or i == index:
-                continue
-            else:
+            if hamsters[i] == "H":
                 if i - 1 >= 0 and i - 1 == index:
                     continue
                 elif i + 1 < len(hamsters) and hamsters[i + 1] == ".":
