@@ -4,5 +4,6 @@ class Solution:
         for ele in nums:
             if ele % 2 == 0:
                 res = res | ele
+       
         return res
         
