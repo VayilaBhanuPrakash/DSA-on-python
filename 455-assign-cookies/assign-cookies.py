@@ -2,18 +2,13 @@ class Solution:
     def findContentChildren(self, g: list[int], s: list[int]) -> int:
         g.sort()
         s.sort()
-        i = 0
-        j = 0
+        child = 0
         res = 0
-        n = len(g)
-        m = len(s)
-        while i < n and j < m:
-            if s[j] >= g[i]:
+        for cookie in s:
+            if child < len(g) and cookie >= g[child]:
                 res += 1
-                i += 1
-                j += 1
-            else:
-                j += 1
+                child += 1
         return res
+
 
         
