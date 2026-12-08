@@ -1,9 +1,9 @@
 class Solution:
     def maxIceCream(self, costs: list[int], coins: int) -> int:
         costs.sort()
-        i = 0
-        while i < len(costs) and coins >= costs[i]:
+        for i in range(len(costs)):
             coins -= costs[i]
-            i += 1
-        return i
+            if coins < 0:
+                return i
+        return len(costs)
         
