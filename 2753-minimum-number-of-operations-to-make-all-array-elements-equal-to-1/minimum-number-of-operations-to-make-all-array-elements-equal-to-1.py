@@ -1,4 +1,6 @@
+from math import gcd
 class Solution:
+
     def minOperations(self, nums: List[int]) -> int:
         count = 0
         for i in range(len(nums)):
@@ -20,6 +22,11 @@ class Solution:
         if min_subarray == len(nums) + 1:
             return -1
 
-        res = len(nums) + min_subarray - 1 - 1
+        res = len(nums) + (min_subarray - 1) - 1
         return res
+        
+
+
+        
+
         
