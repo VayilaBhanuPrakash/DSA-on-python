@@ -1,9 +1,19 @@
 class Solution:
     def maxIceCream(self, costs: list[int], coins: int) -> int:
-        costs.sort()
-        for i in range(len(costs)):
-            coins -= costs[i]
-            if coins < 0:
-                return i
+        cost = [0] * (max(costs) + 1)
+        for ele in costs:
+            cost[ele] += 1
+        res = 0
+        for i in range(len(cost)):
+            if coins >= (cost[i] * i):
+                res += cost[i]
+                coins -= (cost[i] * i)
+            else:
+                for j in range(cost[i]):
+                    if coins < i:
+                        return res
+                    coins -= i
+                    res += 1
         return len(costs)
-        
+
+            
