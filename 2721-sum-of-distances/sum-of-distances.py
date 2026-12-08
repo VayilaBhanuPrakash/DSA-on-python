@@ -2,13 +2,16 @@ class Solution:
     def distance(self, nums: List[int]) -> List[int]:
         h1 = {}
         h2 = {}
+        h = {}
         for i in range(len(nums)):
             if nums[i] not in h1:
                 h1[nums[i]] = [i]
                 h2[nums[i]] = [i]
+                h[i] = 0
             else:
                 h1[nums[i]].append(i)
                 h2[nums[i]].append(i + h2[nums[i]][-1])
+                h[i] = len(h1[nums[i]]) - 1
        
         def distance(arr, prefix, index, val):
             n = len(arr)
@@ -24,19 +27,6 @@ class Solution:
         res = [0] * len(nums)
 
         for i in range(len(nums)):
-            arr = h1[nums[i]]
-            left = 0
-            right = len(arr) - 1
-            while left <= right:
-                mid = left + (right - left) // 2
-                if arr[mid] == i:
-                    index = mid
-                    break
-                elif arr[mid] < i:
-                    left = mid + 1
-                else:
-                    right = mid - 1
-            
-            res[i] = distance(arr, h2[nums[i]], index, i)
+            res[i] = distance(h1[nums[i]], h2[nums[i]], h[i], i)
         return res
         
