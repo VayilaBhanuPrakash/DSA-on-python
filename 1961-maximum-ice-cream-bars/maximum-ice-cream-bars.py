@@ -1,5 +1,5 @@
 class Solution:
-    def maxIceCream(self, costs: list[int], coins: int) -> int:
+    def maxIceCream(self, costs: List[int], coins: int) -> int:
         cost = [0] * (max(costs) + 1)
         for ele in costs:
             cost[ele] += 1
@@ -18,4 +18,9 @@ class Solution:
                     res += 1
         return len(costs)
 
+
             
+           
+
+
+        
