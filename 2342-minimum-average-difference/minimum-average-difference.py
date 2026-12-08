@@ -19,3 +19,4 @@ class Solution:
                 min_index = i
         
         return min_index
+        
