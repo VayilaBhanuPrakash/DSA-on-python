@@ -5,7 +5,9 @@ class Solution:
             cost[ele] += 1
         res = 0
         for i in range(len(cost)):
-            if coins >= (cost[i] * i):
+            if cost[i] == 0:
+                continue
+            elif coins >= (cost[i] * i):
                 res += cost[i]
                 coins -= (cost[i] * i)
             else:
