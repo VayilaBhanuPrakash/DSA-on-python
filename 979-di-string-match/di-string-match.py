@@ -1,18 +1,19 @@
 class Solution:
     def diStringMatch(self, s: str) -> list[int]:
-        res = [0] * (len(s) + 1)
+        n = len(s)
+        res = [0] * (n + 1)
         
         minn = 0
-        maxx = len(s)
+        maxx = n
 
-        for i in range(len(s)):
+        for i in range(n):
             if s[i] == "I":
                 res[i] = minn
                 minn += 1
             else:
                 res[i] = maxx
                 maxx -= 1
-        res[len(s)] = minn
+        res[n] = minn
 
         return res
         
