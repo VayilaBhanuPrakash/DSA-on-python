@@ -13,8 +13,6 @@ class Solution:
             rev = rev * 10 + rem
         if x < 0:
             rev = -rev
-        if rev > 2**31-1 or rev < -2**31:
-            return 0
         return rev
 
 
