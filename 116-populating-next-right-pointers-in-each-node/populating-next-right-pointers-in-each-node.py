@@ -11,21 +11,23 @@ class Node:
 class Solution:
     def connect(self, root: 'Optional[Node]') -> 'Optional[Node]':
 
-        def dfs(root):
-            if not root:
-                return 
-            
-            if root.left:
-                root.left.next = root.right
-            if root.right and root.next:
-                root.right.next = root.next.left
-            
-            dfs(root.left)
-            dfs(root.right)
+        if not root:
+            return root
+        
+        queue = deque([root])
 
-        dfs(root)
+        while queue:
+            size = len(queue)
+            for i in range(size):
+                if i != size - 1:
+                    queue[0].next = queue[1]
+
+                node = queue.popleft()
+
+                if node.left:
+                    queue.append(node.left)
+                if node.right:
+                    queue.append(node.right)
         return root
-
-
         
         
