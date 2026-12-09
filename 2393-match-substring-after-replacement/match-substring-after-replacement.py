@@ -1,15 +1,15 @@
 class Solution:
     def matchReplacement(self, s: str, sub: str, mappings: list[list[str]]) -> bool:
-        mapping = {}
+        h = {}
         for key, val in mappings:
-            if key not in mapping:
-                mapping[key] = [val]
+            if key not in h:
+                h[key] = {val}
             else:
-                mapping[key].append(val)
+                h[key].add(val)
         for i in range(len(s)):
             index = 0
             for j in range(i, len(s)):
-                if s[j] == sub[index] or s[j] in mapping.get(sub[index], []):
+                if s[j] == sub[index] or s[j] in h.get(sub[index], set()):
                     index += 1
                 else:
                     break
