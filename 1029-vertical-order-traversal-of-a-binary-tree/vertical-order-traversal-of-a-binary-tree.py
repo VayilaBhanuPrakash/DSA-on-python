@@ -8,25 +8,29 @@ class Solution:
     def verticalTraversal(self, root: TreeNode | None) -> list[list[int]]:
         res = []
 
-        def dfs(root, row, col):
-            if not root:
-                return
-            
-            res.append([col, row, root.val])
-            dfs(root.left, row + 1, col - 1)
-            dfs(root.right, row + 1, col + 1)   
+        queue = deque([[root, 0, 0]])
 
-        dfs(root, 0, 0)
+        while queue:
+            size = len(queue)
+            for i in range(size):
+                node, row, col = queue.popleft()
+                res.append([col, row, node.val])
 
+                if node.left:
+                    queue.append([node.left, row + 1, col - 1])
+                if node.right:
+                    queue.append([node.right, row + 1, col + 1])
+        
         res.sort()
-        ans = []
-        for i in range(len(res)):
-            if not ans:
-                ans.append([res[i][-1]])
+        ans = [[res[0][-1]]]
+        for i in range(1, len(res)):
+            if res[i - 1][0] == res[i][0]:
+                ans[-1].append(res[i][-1])
             else:
-                if res[i][0] == res[i - 1][0]:
-                    ans[-1].append(res[i][-1])
-                else:
-                    ans.append([res[i][-1]])
+                ans.append([res[i][-1]])
+            
+
         return ans
+
+        
         
