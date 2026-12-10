@@ -6,25 +6,22 @@
 #         self.right = right
 class Solution:
     def widthOfBinaryTree(self, root: TreeNode | None) -> int:
+        indexes = []
         max_width = 0
-
-        queue = deque([[root, 0]])
-
-        while queue:
-            size = len(queue)
-            first_index = queue[0][1]
-            last_index = queue[-1][1]
-
-            max_width = max(max_width, last_index - first_index + 1)
+        def dfs(root, level, index):
+            nonlocal max_width
+            if not root:
+                return
             
-            for i in range(size):
-                node, index = queue.popleft()
+            if level == len(indexes):
+                indexes.append(index)
+                
+            max_width = max(max_width, index - indexes[level] + 1)
+            
+            dfs(root.left, level + 1, index * 2 + 1)
+            dfs(root.right, level + 1, index * 2 + 2)
+            
+        dfs(root, 0, 0)
 
-                if node.left:
-                    queue.append([node.left, index * 2 + 1])
-                if node.right:
-                    queue.append([node.right, index * 2 + 2])
-
-        
         return max_width
         
