@@ -11,15 +11,15 @@ class Solution:
         def dfs(root, path, summ):
             if not root:
                 return
-            path = path.copy()
             path.append(root.val)
             summ += root.val
             if not root.left and not root.right:
                 if summ == targetSum:
-                    res.append(path)
+                    res.append(path.copy())
                 
             dfs(root.left, path, summ)
             dfs(root.right, path, summ)
+            path.pop()
         dfs(root, [], 0)
         return res
             
