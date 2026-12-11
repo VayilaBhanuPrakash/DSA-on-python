@@ -12,15 +12,10 @@ class Solution:
             if not root:
                 return 0
             
-            l = max(0, dfs(root.left))
-            r = max(0, dfs(root.right))
+            left = max(0, dfs(root.left))
+            right = max(0, dfs(root.right))
     
-            max_sum = max(max_sum, root.val + l + r)
-            return root.val + max(l, r)
+            max_sum = max(max_sum, root.val + left+ right)
+            return root.val + max(left, right)
         dfs(root)
         return max_sum
-            
-            
-
-
-        
