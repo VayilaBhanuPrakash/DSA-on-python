@@ -23,7 +23,6 @@ class Solution:
         distance = 0
         while queue:
             size = len(queue)
-            print([node.val for node in queue])
             if distance == k:
                 break
             for i in range(size):
