@@ -8,10 +8,19 @@ class Solution:
     def insertIntoBST(self, root: Optional[TreeNode], val: int) -> Optional[TreeNode]:
         if not root:
             return TreeNode(val)
-        if root.val > val:
-            root.left = self.insertIntoBST(root.left, val)
-        else:
-            root.right = self.insertIntoBST(root.right, val)
+        temp  = root
+        while temp:
+            if temp.val < val:
+                if not temp.right:
+                    temp.right = TreeNode(val)
+                    break
+                temp = temp.right
+            else:
+                if not temp.left:
+                    temp.left = TreeNode(val)
+                    break
+                temp = temp.left
         return root
-      
+                
+            
         
