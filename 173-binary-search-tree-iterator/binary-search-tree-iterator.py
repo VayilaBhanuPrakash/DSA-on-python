@@ -7,22 +7,22 @@
 class BSTIterator:
 
     def __init__(self, root: TreeNode | None):
-        self.queue = deque([])
+        self.stack = []
         def dfs(root):
             if not root:
                 return
-            dfs(root.left)
-            self.queue.append(root.val)
             dfs(root.right)
+            self.stack.append(root.val)
+            dfs(root.left)
         dfs(root)
         
 
     def next(self) -> int:
-        return self.queue.popleft()
+        return self.stack.pop()
         
 
     def hasNext(self) -> bool:
-        return True if self.queue else False
+        return True if self.stack else False
         
 
 
