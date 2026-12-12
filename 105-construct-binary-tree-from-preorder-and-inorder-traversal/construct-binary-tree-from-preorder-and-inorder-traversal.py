@@ -9,6 +9,7 @@ class Solution:
         h = {}
         for i in range(len(inorder)):
             h[inorder[i]] = i
+        
         def buildTree(preorder, inorder, left, right):
             nonlocal pre_index
             if left > right:
@@ -18,8 +19,9 @@ class Solution:
             in_index = h[node.val]
             node.left = buildTree(preorder, inorder, left, in_index - 1)
             node.right = buildTree(preorder, inorder, in_index + 1, right)
-            return node
+            return node 
             
+        
         pre_index = 0
         return buildTree(preorder, inorder, 0, len(inorder) - 1)
         
