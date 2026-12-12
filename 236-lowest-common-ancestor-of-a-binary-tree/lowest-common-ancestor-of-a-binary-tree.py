@@ -7,24 +7,28 @@
 
 class Solution:
     def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':
-        if not root:
-            return None
-        if root == p:
-            return root
-        if root == q:
-            return root
+        h = {}
+        def buildParent(root, parent):
+            if not root:
+                return
+            h[root] = parent
+            buildParent(root.left, root)
+            buildParent(root.right, root)
         
-        left = self.lowestCommonAncestor(root.left, p, q)
-        right = self.lowestCommonAncestor(root.right, p, q)
+        buildParent(root, None)
 
-        if left and right:
-            return root
-        elif left:
-            return left
-        elif right:
-            return right
-        else:
-            return None
+        p_set = set()
+        while p:
+            p_set.add(p)
+            p = h[p]
+        while q:
+            if q in p_set:
+                return q
+            q = h[q]
+
+
+
+        
 
         
 
