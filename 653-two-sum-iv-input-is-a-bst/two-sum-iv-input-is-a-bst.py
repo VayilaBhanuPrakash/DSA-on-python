@@ -4,46 +4,27 @@
 #         self.val = val
 #         self.left = left
 #         self.right = right
-
-class BstIterator:
-    def __init__(self, root, reverse):
-        self.stack = []
-        self.reverse = reverse
-        self.pushAll(root)
-    
-    def pushAll(self, root):
-        while root:
-            self.stack.append(root)
-            if self.reverse:
-                root = root.right
-            else:
-                root = root.left
-    
-    def next(self):
-        node = self.stack.pop()
-        if self.reverse:
-            self.pushAll(node.left)
-        else:
-            self.pushAll(node.right)
-
-        return node.val
-
 class Solution:
     def findTarget(self, root: Optional[TreeNode], k: int) -> bool:
-        small = BstIterator(root, False)
-        large = BstIterator(root, True)
+        values = []
 
-        left = small.next()
-        right = large.next()
+        def inorder(root):
+            if not root:
+                return
+            
+            inorder(root.left)
+            values.append(root.val)
+            inorder(root.right)
+        inorder(root)
 
+        left = 0
+        right = len(values) - 1
         while left < right:
-            if left + right == k:
+            if values[left] + values[right] == k:
                 return True
-            elif left + right < k:
-                left = small.next()
+            elif values[left] + values[right] < k:
+                left += 1
             else:
-                right = large.next()
+                right -= 1
         return False
-
-
         
