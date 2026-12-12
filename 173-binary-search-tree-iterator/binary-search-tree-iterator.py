@@ -8,17 +8,17 @@ class BSTIterator:
 
     def __init__(self, root: TreeNode | None):
         self.stack = []
-        def dfs(root):
-            if not root:
-                return
-            dfs(root.right)
-            self.stack.append(root.val)
-            dfs(root.left)
-        dfs(root)
-        
+        while root:
+            self.stack.append(root)
+            root = root.left
 
     def next(self) -> int:
-        return self.stack.pop()
+        node = self.stack.pop()
+        nextt = node.right
+        while nextt:
+            self.stack.append(nextt)
+            nextt = nextt.left
+        return node.val
         
 
     def hasNext(self) -> bool:
