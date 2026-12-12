@@ -6,17 +6,18 @@
 #         self.right = right
 class Solution:
     def sortedArrayToBST(self, nums: list[int]) -> TreeNode | None:
-        if len(nums) == 0:
-            return None
-        if len(nums) == 1:
-            return TreeNode(nums[0])
+        def buildTree(nums, left, right):
+            if left > right:
+                return None
+            
+            mid = left + (right - left) // 2
+            root = TreeNode(nums[mid])
 
-        index = len(nums)//2
+            root.left = buildTree(nums, left, mid - 1)
+            root.right = buildTree(nums, mid + 1, right)
 
-        root = TreeNode(nums[index])
+            return root
+            
+        return buildTree(nums, 0, len(nums) - 1)
 
-        root.left = self.sortedArrayToBST(nums[:index])
-        root.right = self.sortedArrayToBST(nums[index+1:])
-
-        return root
         
