@@ -6,23 +6,12 @@
 #         self.right = right
 class Solution:
     def searchBST(self, root: Optional[TreeNode], val: int) -> Optional[TreeNode]:
-        def search(curr,val):
-            if curr and val < curr.val:
-                if curr.left == None:
-                    return None
-                else:
-                    curr = curr.left
-                    return search(curr,val)
-            elif curr and val > curr.val:
-                if curr.right == None:
-                    return None
-                else:
-                    curr = curr.right
-                    return search(curr,val)
-            elif curr:
-                return curr
-            else:
-                return None
-        return search(root,val)
-            
+        if not root:
+            return None
+        if root.val == val:
+            return root
+        if root.val < val:
+            return self.searchBST(root.right, val)
+        return self.searchBST(root.left, val)
+        
         
