@@ -19,4 +19,5 @@ class Solution:
                 return root
             self.insertIntoBST(root.right, val)
         return root
+      
         
