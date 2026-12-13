@@ -13,7 +13,7 @@ class Solution:
 
             left = dfs(root.left)
             right = dfs(root.right)
-            print(left, right)
+
 
             if left[0] and right[0] and (root.val > left[2] and root.val < right[1]):
                 summ = root.val + left[3] + right[3]
