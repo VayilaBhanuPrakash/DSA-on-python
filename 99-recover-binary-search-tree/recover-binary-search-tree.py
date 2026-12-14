@@ -5,26 +5,24 @@
 #         self.left = left
 #         self.right = right
 class Solution:
+    def __init__(self):
+        self.first = None
+        self.second = None
+        self.prev = TreeNode(float('-inf'))
     def recoverTree(self, root: TreeNode | None) -> None:
-        first = None
-        second = None
-        prev = TreeNode(float('-inf'))
 
         def inorder(root):
-            nonlocal first
-            nonlocal second
-            nonlocal prev
             if not root:
                 return
             inorder(root.left)
-            if root.val < prev.val:
-                if not first:
-                    first = prev
-                second = root
-            prev = root
+            if root.val < self.prev.val:
+                if not self.first:
+                    self.first = self.prev
+                self.second = root
+            self.prev = root
             inorder(root.right)
         inorder(root)
-        first.val, second.val = second.val, first.val
+        self.first.val, self.second.val = self.second.val, self.first.val
             
 
         
