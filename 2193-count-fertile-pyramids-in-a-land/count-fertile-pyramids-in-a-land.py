@@ -1,5 +1,6 @@
 class Solution:
     def countPyramids(self, grid: list[list[int]]) -> int:
+        #HIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
 
 
 
@@ -178,7 +179,7 @@ class Solution:
 
 
 
-        
+
         rows = len(grid)
         cols = len(grid[0])
         dp = [[0] * cols for _ in range(rows)]
