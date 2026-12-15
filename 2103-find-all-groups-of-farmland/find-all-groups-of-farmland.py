@@ -22,8 +22,6 @@ class Solution:
                     c2 = c1
                     dfs(r1, c1)
                     res.append([r1, c1, r2, c2])
-                    if r2 == rows - 1 and c2 == cols - 1:
-                        return res
         return res
 
         
