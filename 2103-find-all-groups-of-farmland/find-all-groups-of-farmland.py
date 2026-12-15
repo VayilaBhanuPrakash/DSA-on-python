@@ -3,7 +3,7 @@ class Solution:
         def dfs(row, col):
             nonlocal r2
             nonlocal c2
-            if row < 0 or row >= rows or col < 0 or col >= cols:
+            if row >= rows or col >= cols:
                 return
             if land[row][col] == 1:
                 land[row][col] = 0
