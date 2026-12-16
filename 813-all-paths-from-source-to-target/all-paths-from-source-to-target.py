@@ -9,8 +9,9 @@ class Solution:
                 return
             
             for ele in graph[node]:
-                dfs(path + [ele])
-                
+                path.append(ele)
+                dfs(path.copy())
+                path.remove(ele)
         res = []
         path = [0]
         dfs(path)
