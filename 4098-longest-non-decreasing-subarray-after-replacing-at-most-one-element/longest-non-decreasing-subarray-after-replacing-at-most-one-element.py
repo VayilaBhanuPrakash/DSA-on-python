@@ -19,6 +19,7 @@ class Solution:
                 dp1 = 1
             prev_without = nums[i]
             res = max(res, dp2)
+            
         prev_without = nums[len(nums) - 1]
         prev_with = float('inf')
         dp1 = 1
