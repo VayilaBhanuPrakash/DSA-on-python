@@ -10,7 +10,7 @@ class Solution:
             
             for ele in graph[node]:
                 path.append(ele)
-                dfs(path.copy())
+                dfs(path)
                 path.pop()
         res = []
         path = [0]
