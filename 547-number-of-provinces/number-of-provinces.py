@@ -1,19 +1,19 @@
 class Solution:
     def findCircleNum(self, isConnected: List[List[int]]) -> int:
-        visited = [False] * len(isConnected)
+        def dfs(node):
+            visited[node] = True
+            for i in range(n):
+                if isConnected[node][i] == 1 and not visited[i]:
+                    dfs(i)
+
+
         res = 0
-        for i in range(len(isConnected)):
+        n = len(isConnected)
+        visited = [False] * n
+        for i in range(n):
             if not visited[i]:
                 res += 1
-                queue = deque([i])
-                while queue:
-                    node = queue.popleft()
-                    visited[node] = True
-                    for j in  range(len(isConnected[node])):
-                        if isConnected[node][j] == 1 and not visited[j]:
-                            queue.append(j)
-                            visited[j] = True
-                
+                dfs(i)
         return res
 
                     
