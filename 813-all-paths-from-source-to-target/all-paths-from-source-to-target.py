@@ -11,7 +11,7 @@ class Solution:
             for ele in graph[node]:
                 path.append(ele)
                 dfs(path.copy())
-                path.remove(ele)
+                path.pop()
         res = []
         path = [0]
         dfs(path)
