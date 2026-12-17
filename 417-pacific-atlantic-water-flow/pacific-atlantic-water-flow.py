@@ -1,15 +1,19 @@
 class Solution:
     def pacificAtlantic(self, heights: list[list[int]]) -> list[list[int]]:
 
-        def dfs(row, col, area):
-            area[row][col] = True
+        def bfs(i, j, area):
+            queue = deque([[i, j]])
+            area[i][j] = True
+            while queue:
+                row, col = queue.popleft()
+                dirs = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+                for r, c in dirs:
+                    roww = row + r
+                    coll = col + c
+                    if roww >= 0 and roww < rows and coll >= 0 and coll < cols and heights[roww][coll] >= heights[row][col] and not area[roww][coll]:
+                        queue.append([roww, coll])
+                        area[roww][coll] = True
 
-            dirs = [(1, 0), (-1, 0), (0, 1), (0, -1)]
-            for r, c in dirs:
-                roww = row + r
-                coll = col + c
-                if roww >= 0 and roww < rows and coll >= 0 and coll < cols and heights[roww][coll] >= heights[row][col] and not area[roww][coll]:
-                    dfs(roww, coll, area)
 
         rows = len(heights)
         cols = len(heights[0])
@@ -17,12 +21,12 @@ class Solution:
         atlantic = [[False] * cols for _ in range(rows)]
 
         for i in range(rows):
-            dfs(i, 0, pacific)
-            dfs(i, cols - 1, atlantic)
+            bfs(i, 0, pacific)
+            bfs(i, cols - 1, atlantic)
         
         for j in range(cols):
-            dfs(0, j, pacific)
-            dfs(rows - 1, j, atlantic)
+            bfs(0, j, pacific)
+            bfs(rows - 1, j, atlantic)
 
         res = []
         for i in range(rows):
