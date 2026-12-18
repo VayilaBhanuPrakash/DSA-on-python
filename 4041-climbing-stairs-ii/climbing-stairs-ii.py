@@ -4,13 +4,13 @@ class Solution:
             return costs[0] + 1
         first = 0
         second = costs[0] + 1
-        third = costs[1] + min(2 ** 2, 1 ** 2 + second)
+        third = costs[1] + min(4, 1 + second)
         curr = third
         for i in range(3, n + 1):
             curr = costs[i - 1] + min(
-                3 ** 2 + first,
-                2 ** 2 + second,
-                1 ** 2 + third
+                9 + first,
+                4 + second,
+                1 + third
             )
             first = second
             second = third
