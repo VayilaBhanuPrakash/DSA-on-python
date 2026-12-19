@@ -1,12 +1,12 @@
 class Solution:
     def uniquePaths(self, m: int, n: int) -> int:
-        prevRow  = [1] * n
-        currRow = [1] * n
+        dp = [1] * n
         for i in range(1, m):
+            prev = 1
             for j in range(1, n):
-                currRow[j] = currRow[j - 1] + prevRow[j]
-            prevRow = currRow
-        return currRow[n - 1]
+               dp[j] = dp[j] + prev
+               prev = dp[j]
+        return dp[n - 1]
         
             
 
