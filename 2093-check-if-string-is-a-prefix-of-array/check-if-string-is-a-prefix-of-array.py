@@ -5,6 +5,6 @@ class Solution:
             count += len(words[i])
             if count >= len(s):
                 return s == "".join(words[: i + 1])
+       
         return False
-
         
