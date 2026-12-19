@@ -14,5 +14,4 @@ class Solution:
                 i += 1
             
         return True if i >= len(s) else False
-            
         
