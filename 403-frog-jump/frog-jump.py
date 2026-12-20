@@ -24,6 +24,6 @@ class Solution:
         h = {}
         for i in range(n):
             h[stones[i]] = i
-        dp =  [[-1] * (n) for _ in range(n)]
+        dp =  [[-1] * (n + 1) for _ in range(n)]
         return solve(1, 1)
         
