@@ -1,6 +1,5 @@
 class Solution:
     def updateMatrix(self, mat: list[list[int]]) -> list[list[int]]:
-
         rows = len(mat)
         cols = len(mat[0])
         res = [[-1] * cols for _ in range(rows)]
@@ -21,6 +20,4 @@ class Solution:
                         res[row][col] = res[i][j] + 1
                         queue.append([row, col])
         return res
-
-
         
