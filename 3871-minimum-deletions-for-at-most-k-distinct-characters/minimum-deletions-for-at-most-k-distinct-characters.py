@@ -8,8 +8,4 @@ class Solution:
         for i in range(k, len(h)):
             res += h[i]
         return res
-    
-        
-        
-
         
