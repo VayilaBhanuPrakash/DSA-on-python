@@ -24,7 +24,4 @@ class Solution:
                             words.remove(s)
             count += 1
         return 0
-                
-        
-
         
