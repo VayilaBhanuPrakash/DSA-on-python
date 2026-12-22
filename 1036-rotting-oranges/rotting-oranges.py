@@ -1,36 +1,30 @@
 class Solution:
     def orangesRotting(self, grid: list[list[int]]) -> int:
         fresh = 0
-        rotten = []
+        rotten = deque()
         rows = len(grid)
         cols = len(grid[0])
         for i in range(rows):
             for j in range(cols):
-                if grid[i][j] == 2:
-                    rotten.append((i,j))
-                elif grid[i][j] == 1:
+                if grid[i][j]  == 1:
                     fresh += 1
-        flag = 1
+                elif grid[i][j] == 2:
+                    rotten.append([i, j])
         res = 0
-        while fresh and flag:
-            flag = 0
-            dirs = ((1,0),(-1,0),(0,1),(0,-1))
-            n = len(rotten)
-            for i in range(n):
-                rott = rotten.pop(0)
-                for row,col in dirs:
-                    roww = row + rott[0]
-                    coll = col + rott[1]
-                    if roww >= 0 and roww < rows and coll >= 0 and coll < cols and grid[roww][coll] == 1:
-                        grid[roww][coll] = 2
-                        rotten.append((roww,coll))
+        while fresh and rotten:
+            size = len(rotten)
+            for i in range(size):
+                i, j = rotten.popleft()
+                dirs = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+                for r, c in dirs:
+                    row = i + r
+                    col = j + c
+                    if row  >= 0 and row < rows and col >= 0 and col < cols and grid[row][col] == 1:
+                        grid[row][col] = 2
                         fresh -= 1
-                        flag = 1
+                        rotten.append([row, col])
             res += 1
-
-        return -1 if fresh else res
-            
-
-  
         
+        return res if not fresh else -1
+
         
