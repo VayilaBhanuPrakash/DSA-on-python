@@ -1,5 +1,5 @@
 class Solution:
-    def longestCommonPrefix(self, strs: list[str]) -> str:
+    def longestCommonPrefix(self, strs: List[str]) -> str:
         def isSame(i, strs):
             if i >= len(strs[0]):
                 return False
