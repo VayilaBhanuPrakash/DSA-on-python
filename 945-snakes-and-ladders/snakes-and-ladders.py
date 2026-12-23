@@ -24,4 +24,5 @@ class Solution:
                         visited[curr] = True
             count += 1
         return -1
+
         
