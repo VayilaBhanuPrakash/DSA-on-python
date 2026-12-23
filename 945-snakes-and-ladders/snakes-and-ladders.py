@@ -10,12 +10,11 @@ class Solution:
             for _ in range(size):
                 node = queue.popleft()
                 for i in range(node + 1, min(node + 6, n * n) + 1):
-                    row = (i - 1) // n
-                    row = n - 1 - row
+                    row = n - 1 - (i - 1) // n
                     if (row % 2 != 0 and n % 2 == 0) or (row % 2 == 0 and n % 2 != 0):
                         col = (i - 1) % n
                     else:
-                        col = n - (i % n) if i % n else 0
+                        col = n - ((i - 1) % n) - 1
 
                     curr = board[row][col] if board[row][col] != -1 and i != n * n else i
                     if curr == n * n:
