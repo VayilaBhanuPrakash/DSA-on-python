@@ -17,13 +17,12 @@ class Solution:
                     else:
                         col = n - (i % n) if i % n else 0
 
-                    if row >= 0 and col >= 0:
-                        curr = board[row][col] if board[row][col] != -1 and i != n * n else i
-                        if curr == n * n:
-                            return count
-                        if not visited[curr]:
-                            queue.append(curr)
-                            visited[curr] = True
+                    curr = board[row][col] if board[row][col] != -1 and i != n * n else i
+                    if curr == n * n:
+                        return count
+                    if not visited[curr]:
+                        queue.append(curr)
+                        visited[curr] = True
             count += 1
         return -1
         
