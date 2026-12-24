@@ -4,14 +4,12 @@ class Solution:
             queue = deque(q)
 
             while queue:
-                size = len(queue)
-                for _ in range(size):
-                    parent = queue.popleft()
-                    for childs in h[parent]:
-                        if indegrees[childs] > 0:
-                            indegrees[childs] = indegrees[childs] - 1
-                            if indegrees[childs] == 0:
-                                queue.append(childs)
+                parent = queue.popleft()
+                for childs in h[parent]:
+                    if indegrees[childs] > 0:
+                        indegrees[childs] = indegrees[childs] - 1
+                        if indegrees[childs] == 0:
+                            queue.append(childs)
             
             return sum(indegrees) == 0
 
