@@ -23,3 +23,4 @@ class Solution:
         start = [i for i in range(numCourses) if indegrees[i] == 0]
         return bfs(start)
         
+        
