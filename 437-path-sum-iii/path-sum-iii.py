@@ -20,7 +20,7 @@ class Solution:
                 dfs(root.left, h.copy(), summ)
             if root.right:
                 dfs(root.right, h.copy(), summ)
-                
+
             summ -= root.val
             h[summ] = h.get(summ, 0) - 1
 
