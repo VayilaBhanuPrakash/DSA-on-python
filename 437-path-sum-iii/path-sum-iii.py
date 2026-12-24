@@ -16,8 +16,11 @@ class Solution:
                 count += h[summ - targetSum]
             h[summ] = h.get(summ, 0) + 1
 
-            dfs(root.left, h.copy(), summ)
-            dfs(root.right, h.copy(), summ)
+            if root.left:
+                dfs(root.left, h.copy(), summ)
+            if root.right:
+                dfs(root.right, h.copy(), summ)
+                
             summ -= root.val
             h[summ] = h.get(summ, 0) - 1
 
