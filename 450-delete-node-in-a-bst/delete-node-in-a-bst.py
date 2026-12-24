@@ -6,10 +6,10 @@
 #         self.right = right
 class Solution:
     def deleteNode(self, root: Optional[TreeNode], key: int) -> Optional[TreeNode]:
-        def FindMax(root):
-            while root.right:
-                root = root.right
-            return root
+        def leftMax(node):
+            while node.right:
+                node = node.right
+            return node
         if not root:
             return None
         if root.val < key:
@@ -21,10 +21,13 @@ class Solution:
                 return root.right
             if not root.right:
                 return root.left
-            maxLeft = FindMax(root.left)
-            root.val = maxLeft.val
-            root.left = self.deleteNode(root.left, maxLeft.val)
+            node = leftMax(root.left)
+            root.val = node.val
+            root.left = self.deleteNode(root.left, node.val)
         return root
+
+            
+
 
 
 
