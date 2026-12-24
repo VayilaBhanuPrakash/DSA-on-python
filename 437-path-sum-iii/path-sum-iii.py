@@ -9,20 +9,18 @@ class Solution:
         def dfs(root, h, summ):
             nonlocal count
             if not root:
-                return 
-
+                return
             summ = summ + root.val
             if summ - targetSum in h:
                 count += h[summ - targetSum]
+
             h[summ] = h.get(summ, 0) + 1
-
             if root.left:
-                dfs(root.left, h.copy(), summ)
+                dfs(root.left, h, summ)
             if root.right:
-                dfs(root.right, h.copy(), summ)
-
-            summ -= root.val
+                dfs(root.right, h, summ)
             h[summ] = h.get(summ, 0) - 1
+            summ -= root.val
 
         count = 0
         dfs(root, {0 : 1}, 0)
