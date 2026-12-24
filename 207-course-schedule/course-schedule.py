@@ -1,16 +1,14 @@
 class Solution:
     def canFinish(self, numCourses: int, prerequisites: list[list[int]]) -> bool:
-        def bfs(i):
-            queue = deque([i])
+        def bfs(q):
+            queue = deque(q)
 
             while queue:
                 size = len(queue)
                 for _ in range(size):
                     parent = queue.popleft()
                     for childs in h[parent]:
-                        if indegrees[childs] == 0:
-                            continue
-                        else:
+                        if indegrees[childs] > 0:
                             indegrees[childs] = indegrees[childs] - 1
                             if indegrees[childs] == 0:
                                 queue.append(childs)
@@ -22,10 +20,6 @@ class Solution:
         for i, j in prerequisites:
             h[j].append(i)
             indegrees[i] += 1
-        original = [ele for ele in indegrees]
-        for i in range(numCourses):
-            if original[i] == 0:
-                if bfs(i):
-                    return True
-        return False
+        start = [i for i in range(numCourses) if indegrees[i] == 0]
+        return bfs(start)
         
