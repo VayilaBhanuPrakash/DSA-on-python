@@ -23,5 +23,3 @@ class Solution:
         dp1 = [-1] * n
         dp2 = [-1] * n
         return solve(0, False)
-        
-        
