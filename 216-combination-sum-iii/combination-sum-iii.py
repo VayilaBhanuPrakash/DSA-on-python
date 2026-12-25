@@ -4,8 +4,8 @@ class Solution:
         def backtrack(comb, summ):
             if summ > n:
                 return
-            if len(comb) == k and summ == n and sorted(comb) not in res:
-                res.append(sorted(comb))
+            if len(comb) == k and summ == n and comb not in res:
+                res.append(comb)
                 return
             start = comb[-1] + 1 if comb else 1
             for i in range(start, 10):
