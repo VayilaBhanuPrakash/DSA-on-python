@@ -1,18 +1,13 @@
 class Solution:
     def combinationSum3(self, k: int, n: int) -> list[list[int]]:
+        subsets = [[]]
         res = []
-        def backtrack(comb, summ):
-            if len(comb) == k and summ == n and sorted(list(comb)) not in res:
-                res.append(sorted(list(comb)))
-                return
-            if summ >= n:
-                return
-            for i in range(1, 10):
-                if i not in comb:
-                    comb.add(i)
-                    backtrack(comb, summ + i)
-                    comb.remove(i)
-
-        backtrack(set(), 0)
+        for i in range(1, 10):
+            size = len(subsets)
+            for j in range(size):
+                subsets.append(subsets[j] + [i])
+        for subset in subsets:
+            if len(subset) == k and sum(subset) == n:
+                res.append(subset)
         return res
         
