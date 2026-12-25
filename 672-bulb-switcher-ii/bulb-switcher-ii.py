@@ -35,3 +35,11 @@ class Solution:
             presses -= 1
         return len(res)
         
+                             
+
+
+
+            
+
+
+        
