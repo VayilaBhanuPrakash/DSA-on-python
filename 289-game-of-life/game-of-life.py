@@ -22,9 +22,7 @@ class Solution:
                     if nei == 3:
                         board[i][j] = 3
                 else:
-                    if nei == 2 or nei == 3:
-                        continue
-                    else:
+                    if nei != 2 and nei != 3:
                         board[i][j] = 2
 
         for i in range(rows):
@@ -33,9 +31,4 @@ class Solution:
                     board[i][j] = 0
                 elif board[i][j] == 3:
                     board[i][j] = 1
-    
-                    
-
-                
-
         
