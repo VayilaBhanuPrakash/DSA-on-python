@@ -9,8 +9,7 @@ class Solution:
                 return
             start = comb[-1] + 1 if comb else 1
             for i in range(start, 10):
-                if i not in comb:
-                    backtrack(comb + [i], summ + i)
+                backtrack(comb + [i], summ + i)
 
         backtrack([], 0)
         return res
