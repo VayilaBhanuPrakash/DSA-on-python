@@ -19,5 +19,5 @@ class Solution:
                 if outDegrees[childs] == 0:
                     queue.append(childs)
         return [i for i in range(n) if res[i]]
-        
+
         
