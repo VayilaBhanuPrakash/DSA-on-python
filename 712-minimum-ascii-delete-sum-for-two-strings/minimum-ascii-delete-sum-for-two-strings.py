@@ -24,5 +24,4 @@ class Solution:
         n2 = len(s2)
         dp = [[-1] * n2 for _ in range(n1)]
         return solve(0, 0)
-
         
