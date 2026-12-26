@@ -1,22 +1,26 @@
 class Solution:
     def minDistance(self, word1: str, word2: str) -> int:
-        def solve(i, j):
-            if i >= n1 or j >= n2:
-                return n1 + n2 - i - j
-            if dp[i][j] != -1:
-                return dp[i][j]
-            if word1[i] == word2[j]:
-                dp[i][j] = solve(i + 1, j + 1)
-                return dp[i][j]
-            else:
-                dp[i][j] = 1 + min(
-                    solve(i + 1, j),
-                    solve(i + 1, j + 1),
-                    solve(i, j + 1)
-                )
-                return dp[i][j]
+
         n1 = len(word1)
         n2 = len(word2)
-        dp = [[-1] * n2 for _ in range(n1)]
-        return solve(0, 0)
+        dp = [[-1] * (n2 + 1) for _ in range(n1 + 1)]
+        dp[0][0] = 0
+        for i in range(1, n1 + 1):
+            dp[i][0] = i
+        for j in range(1, n2 + 1):
+            dp[0][j] = j
+            
+        for i in range(1, n1 + 1):
+            for j in range(1, n2 + 1):
+                if word1[i - 1] == word2[j - 1]:
+                    dp[i][j] = dp[i - 1][j - 1]
+                else:
+                    dp[i][j] = 1 + min(dp[i - 1][j - 1], dp[i - 1][j], dp[i][j - 1])
+        
+        return dp[-1][-1]
+
+
+
+
+       
         
