@@ -5,4 +5,3 @@ class Solution:
             res[ele] = not res[ele]
             
         return [i for i in range(1, 101) if res[i]]
-        
