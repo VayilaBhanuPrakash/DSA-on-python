@@ -10,3 +10,4 @@ class Solution:
                 for j in range(i * i, n, i):
                     primes[j] = 0
         return sum(primes)
+        
