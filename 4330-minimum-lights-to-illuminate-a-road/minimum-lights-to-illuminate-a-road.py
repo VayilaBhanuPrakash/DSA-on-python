@@ -1,26 +1,33 @@
 class Solution:
     def minLights(self, lights: list[int]) -> int:
         n = len(lights)
-        d = [0] * (n + 1)
+        bulbs = [False] * n
+        reach = -1
         for i in range(n):
             if lights[i]:
-                left = max(0,i - lights[i])
-                right = min(n - 1,i + lights[i])
-        
-                d[left] += 1
-                d[right + 1] -= 1
+                reach = max(reach, i + lights[i])
+            if i <= reach:
+                bulbs[i] = True
+        reach = n
+    
+        for i in range(n - 1, -1, -1):
+            if lights[i]:
+                reach = min(reach, i - lights[i])
+            if i >= reach:
+                bulbs[i] = True
 
         res = 0
         i = 0
-        count = 0
         while i < n:
-            count += d[i]
-            if count == 0:
+            if not bulbs[i]:
+                i += 3
                 res += 1
-                for j in range(i + 1, min(n, i + 3)):
-                    count += d[j]
-                i += 2
-            i += 1
+            else:
+                i += 1
         
         return res
-                
+
+
+
+
+        
