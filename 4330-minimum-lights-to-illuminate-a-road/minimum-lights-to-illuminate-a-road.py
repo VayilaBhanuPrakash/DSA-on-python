@@ -10,18 +10,17 @@ class Solution:
                 d[left] += 1
                 d[right + 1] -= 1
 
-        bulbs = [1] * n
-        count = 0
-        for i in range(n):
-            count += d[i]
-            if count == 0:
-                bulbs[i] = 0
         res = 0
         i = 0
+        count = 0
         while i < n:
-            if bulbs[i] == 0:
+            count += d[i]
+            if count == 0:
                 res += 1
+                for j in range(i + 1, min(n, i + 3)):
+                    count += d[j]
                 i += 2
             i += 1
+        
         return res
                 
