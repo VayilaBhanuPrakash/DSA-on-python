@@ -2,17 +2,17 @@ class Solution:
     def isInterleave(self, s1: str, s2: str, s3: str) -> bool:
 
         def solve(i, j, k):
-            if i == len(s1) and j == len(s2) and k == len(s3):
+            if i == n1 and j == n2 and k == n3:
                 return True
             if dp[i][j][k] != -1:
                 return dp[i][j][k]
-            if i < len(s1) and j < len(s2) and k < len(s3) and s1[i] == s3[k] and s2[j] == s3[k]:
+            if i < n1 and j < n2 and k < n3 and s1[i] == s3[k] and s2[j] == s3[k]:
                 dp[i][j][k] = solve(i + 1, j, k + 1) or solve(i, j + 1, k + 1)
                 return dp[i][j][k]
-            if i < len(s1) and k < len(s3) and s1[i] == s3[k]:
+            if i < n1 and k < n3 and s1[i] == s3[k]:
                 dp[i][j][k] = solve(i + 1, j, k + 1)
                 return dp[i][j][k]
-            if j < len(s2) and k < len(s3) and s2[j] == s3[k]:
+            if j < n2 and k < n3 and s2[j] == s3[k]:
                 dp[i][j][k] = solve(i, j + 1, k + 1)
                 return dp[i][j][k]
             
