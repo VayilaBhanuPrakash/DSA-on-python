@@ -1,6 +1,5 @@
 class Solution:
     def isInterleave(self, s1: str, s2: str, s3: str) -> bool:
-
         def solve(i, j, k):
             if i == n1 and j == n2 and k == n3:
                 return True
