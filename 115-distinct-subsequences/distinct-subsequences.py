@@ -1,21 +1,16 @@
 class Solution:
     def numDistinct(self, s: str, t: str) -> int:
-        def solve(i, j):
-            if i >= n1 and j < n2:
-                return 0
-            if j == n2:
-                return 1
-            if dp[i][j] != -1:
-                return dp[i][j]
-
-            if s[i] != t[j]:
-                dp[i][j] = solve(i + 1, j)
-                return dp[i][j]
-            else:
-                dp[i][j] = (solve(i + 1, j) + solve(i + 1, j + 1))
-                return dp[i][j]
         n1 = len(s)
         n2 = len(t)
-        dp = [[-1] * n2 for _ in range(n1)]
-        return solve(0, 0)
+        dp = [[0] * (n2 + 1) for _ in range(n1 +  1)]
+        for i in range(n1 + 1):
+            dp[i][0] = 1
+        
+        for i in range(1, n1 + 1):
+            for j in range(1, n2 + 1):
+                if s[i - 1] == t[j - 1]:
+                    dp[i][j] = dp[i - 1][j] + dp[i - 1][j - 1]
+                else:
+                    dp[i][j] = dp[i - 1][j]
+        return dp[-1][-1]        
         
