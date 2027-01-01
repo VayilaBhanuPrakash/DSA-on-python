@@ -11,14 +11,14 @@ class Solution:
             if index == 0:
                 inc = True
                 index += 1
-            elif index < numRows - 1 and index >= 0:
+            elif index == numRows - 1:
+                index -= 1
+                inc = False
+            else:
                 if inc:
                     index += 1
                 else:
                     index -= 1
-            elif index == numRows - 1:
-                index -= 1
-                inc = False
         ans = []
         for rows in res:
             ans += rows
