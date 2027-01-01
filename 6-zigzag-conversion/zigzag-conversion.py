@@ -1,7 +1,7 @@
 class Solution:
     def convert(self, s: str, numRows: int) -> str:
-        n=len(s)
-        if numRows>=n or numRows==1:
+        n = len(s)
+        if numRows >= n or numRows == 1:
             return s
         res = [[] for _ in range(numRows)]
         index = 0
