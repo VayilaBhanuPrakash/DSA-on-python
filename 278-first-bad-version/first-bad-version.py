@@ -7,8 +7,7 @@ class Solution:
         right = n
         while left <= right:
             mid = left + (right - left) // 2
-            isBad = isBadVersion(mid)
-            if isBad:
+            if isBadVersion(mid):
                 right = mid - 1
             else:
                 left = mid + 1
