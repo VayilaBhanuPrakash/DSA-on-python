@@ -22,6 +22,4 @@ class Solution:
         n1 = len(s)
         n2 = len(p)
         dp = [[-1] * (n2 + 1) for _ in range(n1 + 1)]
-        return solve(n1 - 1, n2 - 1)
-        
-        
+        return solve(n1 - 1, n2 - 1)      
