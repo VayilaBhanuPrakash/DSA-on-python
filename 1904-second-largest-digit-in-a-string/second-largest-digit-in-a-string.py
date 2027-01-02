@@ -4,10 +4,11 @@ class Solution:
         second = float('-inf')
         for ele in s:
             if ele.isdigit():
-                if first < int(ele):
+                digit = int(ele)
+                if first < digit:
                     second = first
-                    first = int(ele)
-                elif first != int(ele) and second < int(ele):
-                    second = int(ele)
+                    first = digit
+                elif first != digit and second < digit:
+                    second = digit
         return second if second >= 0 else -1
         
